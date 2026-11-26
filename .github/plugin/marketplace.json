@@ -1,0 +1,18 @@
+{
+  "name": "analyst-copilot",
+  "owner": {
+    "name": "Analyst Copilot Marketplace Maintainers"
+  },
+  "metadata": {
+    "description": "Universal plugin marketplace for system and business analysts.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "system-analyst",
+      "description": "System analyst agent, five analytical skills, four workspace maintenance skills and a shared source catalog template.",
+      "version": "0.1.0",
+      "source": "./plugins/system-analyst"
+    }
+  ]
+}

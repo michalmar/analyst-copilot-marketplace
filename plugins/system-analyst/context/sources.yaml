@@ -1,0 +1,61 @@
+schema_version: 1
+catalog:
+  system_name: null
+  status: "template-unpopulated"
+  supplied_at: null
+  provenance: "Populate during onboarding with verified or stakeholder-reported system sources."
+  access_verified: false
+
+git:
+  host: null
+  organizations: []
+  default_branch_reported: null
+  per_repository_organization_verified: false
+  repositories: []
+  unresolved_candidates: []
+  legacy_or_core_location: null
+
+technologies_reported:
+  backend: []
+  frontend: []
+  other: []
+
+databases:
+  primary:
+    engine: null
+    schemas_reported: []
+    ddl_and_migrations_location: null
+    live_access: "not-configured-by-this-plugin"
+  service_databases:
+    engines_reported: []
+    coverage: null
+    per_service_mapping: null
+
+api_and_integrations:
+  specification_location_reported: null
+  openapi_or_swagger: null
+  swagger_instance_urls: null
+  messaging_or_events: null
+  external_contracts: null
+  deployed_contract_versions: null
+
+issue_tracker:
+  system: null
+  base_url: null
+  project_keys: []
+  access: "requires-an-authorized-connection-or-redacted-supplied-artifacts"
+  example_issues: []
+
+documentation:
+  wiki_or_confluence: null
+  sharepoint_or_drive: null
+  architecture_and_decisions: null
+  release_to_revision_mapping: null
+
+known_gaps:
+  - "Target system identity, repository hosts, URLs and organization assignments are not yet populated."
+  - "Core and legacy implementation locations are not yet mapped."
+  - "Versioned database DDL, procedures and migration locations are unknown."
+  - "Module-to-component and service database mappings are not established."
+  - "Deployment, API contract and release-to-revision mappings are not established."
+  - "Issue tracker (e.g., JIRA, Azure DevOps, GitHub Issues) and documentation access are not verified."
