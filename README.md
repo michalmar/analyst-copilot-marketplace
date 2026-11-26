@@ -1,12 +1,12 @@
 # Analyst Copilot marketplace — univerzální šablona
 
-Lokální Git marketplace pro univerzální plugin **`system-analyst`**. Obsahuje
+Git marketplace pro univerzální plugin **`system-analyst`**. Obsahuje
 custom agenta, pět analytických skillů (A–E), čtyři skilly pro údržbu pracovního
 prostoru analytika a šablonu společného katalogu zdrojů (`sources.yaml`).
 Neobsahuje aplikační kód, checkouty, přihlášení ani výsledky konkrétních analýz.
 
-Repo zatím nemá remote a není publikované. Po naplnění interními zdroji
-konkrétního projektu vyžaduje řízenou neveřejnou distribuci.
+Tato veřejná šablona je zcela obecná bez zákaznických dat. Po naplnění interními
+zdroji konkrétního projektu ji hostuj v privátním repu s řízeným přístupem.
 
 ## Obsah
 
@@ -36,21 +36,20 @@ Balíček používá Agent Plugins 1.0 a Copilot-specific umístění custom age
 skilly používají společná pravidla v `assistant-maintenance.md`. YAML sám
 nenastavuje spojení ani oprávnění a není automaticky indexovanou znalostní bází.
 
-## Lokální instalace — až ji budeš chtít provést
+## Instalace
 
-V terminálu s dostupným Copilot CLI, z kořene tohoto repa:
+Z GitHubu (přes Copilot CLI, nebo v GitHub Copilot App přes **Customize → přidat marketplace**):
 
 ```shell
-copilot plugin marketplace add .
+copilot plugin marketplace add michalmar/analyst-copilot-marketplace
 copilot plugin marketplace browse analyst-copilot
 copilot plugin install system-analyst@analyst-copilot
 ```
 
-Jde o instrukce pro ruční instalaci, nikoli o automatický krok tohoto repa.
+Pro lokální vývoj z kořene tohoto repa lze místo GitHub adresy použít `.`.
 Přidání marketplace není totéž co instalace pluginu. V desktop aplikaci zkontroluj
 **Customize → Installed**, dostupnost pluginu a v nové relaci výběr agenta
-`system-analyst`. Lokální instalaci a sdílení konfigurace konkrétního CLI
-s desktop aplikací je potřeba ověřit v daném prostředí.
+`system-analyst`.
 
 Pozor na případné duplicitní `analyst-*` a `assistant-*` skilly z jiných zdrojů:
 při použití ověř, že se používá verze z tohoto pluginu; host může vyžadovat
@@ -58,8 +57,9 @@ kvalifikovaný název skillu.
 
 ## Použití
 
-Otevři vedlejší `analyst-playground` v Copilot aplikaci, vyber agenta
-`system-analyst` a zadej jeden scénář z [katalogu scénářů](docs/scenarios.md).
+Otevři [`analyst-copilot-playground`](https://github.com/michalmar/analyst-copilot-playground)
+v Copilot aplikaci, vyber agenta `system-analyst` a zadej jeden scénář z
+[katalogu scénářů](docs/scenarios.md).
 Plugin poskytne postup a společný kontext. Playground poskytne vybraný případ,
 případné lokální vazby a místo pro výsledky. Plugin funguje také přímo v jiném
 zpřístupněném pracovním repu; playground není nutnou podmínkou.
