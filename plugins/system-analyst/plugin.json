@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "system-analyst",
-  "version": "0.1.0",
-  "description": "Evidence-backed discovery, AS-IS, TO-BE, handover, L3 incident analysis and analyst workspace maintenance.",
+  "version": "0.2.0",
+  "description": "Evidence-backed system analysis, workspace maintenance and an opt-in Copilot Dynamic Workflow for draft analysis and handover review.",
   "keywords": ["analyst", "discovery", "as-is", "to-be", "handover", "troubleshooting"]
 }

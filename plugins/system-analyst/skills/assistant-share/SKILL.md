@@ -32,8 +32,8 @@ local candidate or an approved local source change; publication is never implici
 3. Prepare the sanitized English candidate under the selected workspace's
    `sharing/<name>/`, including required supporting files. Check references:
    copied personal project paths and installed-plugin paths must not leak into
-   the shared package. Propose only a distinct, noncolliding skill name; reserve
-   `assistant-*` and `analyst-*` for existing distributed workflows unless a
+   the shared package. Follow the shared contract's reserved names and prefixes,
+   and propose only a distinct, noncolliding skill name unless a
    separately approved source-maintenance change explicitly targets them.
    The candidate is a draft, not an installed or published skill.
 4. Ask for the maintained marketplace source path if not explicitly selected.

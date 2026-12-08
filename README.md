@@ -1,8 +1,9 @@
 # Analyst Copilot marketplace — univerzální šablona
 
 Git marketplace pro univerzální plugin **`system-analyst`**. Obsahuje
-custom agenta, pět analytických skillů (A–E), čtyři skilly pro údržbu pracovního
-prostoru analytika a šablonu společného katalogu zdrojů (`sources.yaml`).
+custom agenta, pět základních analytických skillů (A–E), čtyři doplňkové
+analytické skilly, čtyři skilly pro údržbu pracovního prostoru, šablonu
+společného katalogu zdrojů (`sources.yaml`) a volitelný Dynamic Workflow.
 Neobsahuje aplikační kód, checkouty, přihlášení ani výsledky konkrétních analýz.
 
 Tato veřejná šablona je zcela obecná bez zákaznických dat. Po naplnění interními
@@ -15,11 +16,17 @@ zdroji konkrétního projektu ji hostuj v privátním repu s řízeným přístu
 plugins/system-analyst/
   plugin.json
   com.github.copilot/agents/system-analyst.agent.md
+  com.github.copilot/extensions/system-analyst-workflow/extension.mjs
+  com.github.copilot/extensions/system-analyst-workflow/workflow.mjs
   skills/analyst-discovery/SKILL.md
   skills/analyst-as-is/SKILL.md
   skills/analyst-to-be/SKILL.md
   skills/analyst-handover/SKILL.md
   skills/analyst-l3-analysis/SKILL.md
+  skills/requirement-motivation/SKILL.md
+  skills/requirements-specification/SKILL.md
+  skills/logical-data-model/SKILL.md
+  skills/analysis-validation/SKILL.md
   skills/assistant-setup/SKILL.md
   skills/assistant-learn/SKILL.md
   skills/assistant-skill/SKILL.md
@@ -28,10 +35,13 @@ plugins/system-analyst/
   context/source-access.md
   context/assistant-maintenance.md
 docs/scenarios.md
+docs/dynamic-workflow.md
+tests/dynamic-workflow.test.mjs
 ```
 
-Marketplace se jmenuje `analyst-copilot`; plugin `system-analyst`, verze `0.1.0`.
-Balíček používá Agent Plugins 1.0 a Copilot-specific umístění custom agenta.
+Marketplace se jmenuje `analyst-copilot`; plugin `system-analyst`, verze `0.2.0`.
+Balíček používá Agent Plugins 1.0 a prostor `com.github.copilot/` pro agenta
+a rozšíření s workflow.
 `sources.yaml` načítají instrukce agenta a analytických skillů. Maintenance
 skilly používají společná pravidla v `assistant-maintenance.md`. YAML sám
 nenastavuje spojení ani oprávnění a není automaticky indexovanou znalostní bází.
@@ -51,7 +61,7 @@ Přidání marketplace není totéž co instalace pluginu. V desktop aplikaci zk
 **Customize → Installed**, dostupnost pluginu a v nové relaci výběr agenta
 `system-analyst`.
 
-Pozor na případné duplicitní `analyst-*` a `assistant-*` skilly z jiných zdrojů:
+Pozor na případné duplicitní skilly z jiných zdrojů:
 při použití ověř, že se používá verze z tohoto pluginu; host může vyžadovat
 kvalifikovaný název skillu.
 
@@ -69,6 +79,10 @@ projektu do něj správce doplní ověřené repozitáře, DB schémata, API kon
 issue tracker (např. JIRA, Azure DevOps, GitHub Issues) a dokumentaci.
 Přístupy a přihlášení zajišťuje uživatel nebo organizace samostatně.
 
+Čtyři doplňkové skilly pokrývají motivaci, specifikaci požadavků, logický
+datový model a nezávislou validaci. Lze je použít samostatně. Pro orchestraci
+syntetického či redigovaného případu viz [návrh a použití Dynamic Workflow](docs/dynamic-workflow.md).
+
 ## Nastavení a zlepšování práce analytika
 
 Tyto skilly spouštěj nad vybraným analytickým workspace, ne nad instalovaným
@@ -82,7 +96,8 @@ pluginem.
 | `assistant-share` | Připraví očištěný návrh v `sharing/<name>/` a po samostatném potvrzení lokální příspěvek do zvoleného zdrojového checkoutu tohoto marketplace. |
 
 Přijetí návrhu obsahu není souhlas s commitem, globální instalací ani publikací.
-Vlastní skilly nesmí kolidovat s distribuovanými názvy `assistant-*` a `analyst-*`.
+Vlastní skilly nesmí použít žádný distribuovaný název ani rezervovaný prefix
+`assistant-*` či `analyst-*`.
 
 ## Údržba a ověření pilotu
 
@@ -92,7 +107,7 @@ playgroundu. U změn zachovej původ, rozsah a stav ověření a navyš verzi
 v `plugin.json` i `marketplace.json`. Lokální cesty a tajné údaje do pluginu
 nepatří.
 
-Před nasazením ověř načtení agenta a devíti skillů v cílovém prostředí, přístup
+Před nasazením ověř načtení agenta a třinácti skillů v cílovém prostředí, přístup
 k vybraným zdrojům, dohledatelnost tvrzení a chování při chybějících podkladech.
 Schválení TO-BE ani zakládání ticketů nesmí proběhnout automaticky.
 

@@ -30,9 +30,21 @@ Použij jednoho agenta a příslušný skill; ne automatický řetězec A–D.
 Když rozhodující vstup chybí, vyžádej ho. Bez původních zdrojů nedoplňuj doménová
 pravidla, názvy DB objektů, obsah ticketů ani produkční chování.
 
+## Doplňkové analytické skilly
+
+| Skill | Kdy jej použít | Výstup |
+| --- | --- | --- |
+| `requirement-motivation` | Upřesněný případ potřebuje vysvětlení přínosu. | Vazby mezi problémy, cíli, přínosy a metrikami; dotčené role. |
+| `requirements-specification` | Scénáře a pravidla je potřeba přepsat do ověřitelných požadavků. | Katalog funkčních a nefunkčních požadavků; otázky a mezery. |
+| `logical-data-model` | Je potřeba popsat data bez volby fyzického úložiště. | Entity, atributy, vztahy a číselníky s evidencí. |
+| `analysis-validation` | Existující návrh nebo balíček je potřeba nezávisle zkontrolovat. | Nálezy k důkazům, konzistenci, dohledatelnosti a revizi. |
+
+Tyto skilly fungují samostatně. [Dynamic Workflow](dynamic-workflow.md) je
+výslovně spouštěné rozšíření, ne výchozí automatický řetězec.
+
 ## Údržba pracovního prostoru analytika
 
-Čtyři doplňkové skilly jsou součástí stejného pluginu, ale nejsou dalšími fázemi
+Čtyři údržbové skilly jsou součástí stejného pluginu, ale nejsou dalšími fázemi
 A–E. Spouštějí se na výslovné zadání a nevyžadují funkční tracker nebo přístup
 k implementaci pro samotné nastavení pracovních preferencí.
 

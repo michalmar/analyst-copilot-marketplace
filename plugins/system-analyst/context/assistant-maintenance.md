@@ -46,6 +46,8 @@ plugin or require a particular desktop application to continue.
   `learnings/<topic>.md`. File-based learning is not global Copilot Memory.
 - Keep personal procedures in workspace `.agents/skills/<name>/SKILL.md`.
   A project skill applies to this workspace, not automatically to other repos.
+  Reserve the `assistant-*` and `analyst-*` prefixes and every distributed
+  skill name in this plugin's `skills/` directory.
 - Keep case-specific observations, environment/release evidence and decisions
   with the case. Confirmation of a lesson does not verify a technical claim.
 - Keep verified shared system source knowledge in the maintained plugin's

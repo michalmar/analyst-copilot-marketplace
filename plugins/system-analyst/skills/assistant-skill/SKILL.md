@@ -24,7 +24,7 @@ It is not automatically available in other repositories.
    Reuse a complete confirmed patch from `assistant-learn`; do not ask for its
    content approval again or broaden it without confirmation.
 2. Agree on a lowercase English kebab-case name of at most 64 characters.
-   Reserve `assistant-*` and `analyst-*` for distributed workflows. Check existing
+   Follow the shared contract's reserved names and prefixes. Check existing
    workspace and available installed skills for collisions; do not overwrite an
    unrelated skill or claim uniqueness when installed inventory is unavailable.
 3. Propose the exact English `SKILL.md` and necessary supporting files. Use
