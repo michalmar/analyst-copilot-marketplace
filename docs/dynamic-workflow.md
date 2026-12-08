@@ -25,7 +25,7 @@ pod ním.
 
 ```mermaid
 flowchart TD
-    VSTUP["PŘED WORKFLOW · kroky 0–1<br/>Věcný vlastník a analytik připraví zadání a podklady"]:::mimo
+    VSTUP["PŘED WORKFLOW · kroky 0–1<br/>Analytik může požádat analyst-discovery<br/>o vytvoření vstupů z podkladu"]:::mimo
     START(["ZAČÁTEK WORKFLOW"]):::hranice
     ZJISTENI["Běh 1 · Rozbor podnětu (discover)<br/>Krok 2: podagent připraví otázky"]:::beh
     ROZSAH["Mezi běhy · krok 2<br/>Analytik potvrdí rozsah a zaznamená odpovědi"]:::clovek
@@ -60,8 +60,8 @@ flowchart TD
 
 | Původní body zadání | Kdo pracuje | Vstup → výstup |
 | --- | --- | --- |
-| 1. Šablona a agent | Analytik a věcný vlastník, mimo workflow | Podnět → `input.md`: problém, cíl, rozsah a výluky, role, zdroje s verzemi a známé otázky. |
-| 2. Zpřesnění | `discover`: analytický podagent, rozhoduje analytik | `input.md` a podklady → strukturovaný podnět a otázky. Analytik upřesní rozsah ke konkrétní revizi podnětu, než požádá o `analyze`. |
+| 1. Šablona a agent | Analytik, volitelně s `analyst-discovery`, mimo workflow | Podnět nebo dokument → `input.md` pro člověka a `discover.json` s výňatky pro workflow. |
+| 2. Zpřesnění | `discover`: analytický podagent, rozhoduje analytik | Argumenty z `discover.json` → strukturovaný podnět a otázky. Analytik upřesní rozsah ke konkrétní revizi podnětu, než požádá o `analyze`. |
 | 3–4. Motivace a business analýza | `analyze`: dvě nezávislé úlohy souběžně | Potvrzený rozsah a původní podklady → motivace, současný proces, návrh cílového procesu, role, scénáře a pravidla. Procesní krok nenavrhuje kód, databázové objekty ani rozhraní. |
 | 5–6. Požadavky a data | `analyze`: analytické úlohy postupně | Motivace a procesní návrh → funkční a nefunkční požadavky → logický model dat s entitami, atributy a vztahy. |
 | 9. První validace | `analyze`: revizní podagent; následně analytik | Původní podklady a všechny návrhy → nálezy. Po průchodu bez blokujících nálezů analytik posoudí konkrétní revizi a zapíše rozhodnutí do `decisions.md`. |
@@ -75,6 +75,23 @@ testu. `Resume` opakuje běh se stejnými vstupy; **není schválení** a nelze 
 doplnit odpověď. Běh s opravenými vstupy je nový běh.
 
 ## Spuštění a výsledky
+
+### Příprava vstupu z dokumentu
+
+V místní relaci s oprávněním ke zdroji přilož Word nebo uveď cestu k souboru
+a požádej agenta `system-analyst`:
+
+> Použij `analyst-discovery`. Z přiloženého dokumentu připrav pro zvolený
+> případ `input.md` a `discover.json`. Uveď zdroj a oddíly, odděl popsaný
+> stav od návrhu a nech nejasnosti otevřené. Pro workflow použij jen
+> redigované výňatky. Vrať mi soubory ke kontrole a workflow zatím nespouštěj.
+
+`input.md` je zadání pro analytika. `discover.json` obsahuje výňatky, které
+workflow skutečně dostane. Podagent nečte Word ani neotevírá cesty z těchto
+souborů. Pokud dokument v relaci nelze bezpečně přečíst, použij autorizovaný
+redigovaný výňatek; agent z něj sestaví stejné dva soubory.
+
+### Průchod workflow
 
 V aktivním pluginu na podporovaném hostu hledej registrované jméno
 `system-analyst-case`. V nové místní relaci Copilot App nebo interaktivního

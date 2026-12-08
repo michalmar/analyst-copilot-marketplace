@@ -1,6 +1,6 @@
 ---
 name: analyst-discovery
-description: "Structure an incoming business or system requirement, find evidence of existing or previously requested functionality, and identify questions for the requester. Use for a new request, email, meeting note or issue tracker item before AS-IS analysis or solution design."
+description: "Structure an incoming requirement, find related evidence and identify questions. Use for a new request, document, email, meeting note or issue; prepare case inputs from an authorized attachment when asked."
 ---
 
 # Requirement discovery
@@ -26,11 +26,45 @@ do not guess a checkout, connection or deployed revision.
 
 ## Inputs
 
-Accept requirement text, an email, meeting notes or an issue tracker item.
+Accept requirement text, an attached or accessible document, an email, meeting
+notes or an issue tracker item.
 Establish the target system/module, relevant product version and business context
 when known. If the requirement itself is missing, ask for it before proceeding.
 Ask one focused question at a time for information that materially changes the
 analysis. Leave nonblocking gaps explicit rather than inventing answers.
+
+## Prepare case inputs from a document
+
+Use this branch when the user requests starter files for an analytical case.
+It runs before, not inside, the opt-in `system-analyst-case` Dynamic Workflow.
+
+1. Read the relevant sections of the explicitly supplied document, including
+   relevant tables, with available authorized read-only tools. Keep a local
+   Word file local; do not upload it for intake. If the document cannot be
+   read with its existing protections, request an authorized redacted extract.
+   Preserve the document title, known revision or source date, and section
+   locations. Do not treat a filename or a receipt date as an approved revision.
+2. Draft `input.md` for the analyst: problem, goal, actors, trigger, scope and
+   exclusions, source references, open questions and approval status. Separate
+   what the source states, what it proposes, and what is not verified. Mark
+   suggested scope as a draft unless the analyst has confirmed it.
+3. Draft `discover.json` for the runtime. Set `mode` to `"discover"` and use
+   the case's local `caseId` (up to 64 characters). Include 1–8 `sources`;
+   each has a unique `id` (up to 48 characters), `reference` and `version`
+   (up to 240 characters each), and an `excerpt` (up to 12,000 characters each
+   and 28,000 combined). Use redacted source text or a faithful, labeled
+   paraphrase, not filesystem paths or an AI conclusion passed off as source
+   evidence. Record an unknown revision explicitly. Include `redacted: true`
+   only after checking the payload has no personal or sensitive material.
+4. Check JSON parsing, required fields and source IDs against `input.md`.
+   Save both drafts only in the selected authorized case or private session
+   files, as requested. Keep the original out of Git and preserve existing
+   case files. Return the drafts for analyst review; do not run the workflow
+   from this branch or record an approval.
+
+Stop after preparing the two inputs unless the user also requests ordinary
+discovery. If a safe, traceable draft is not possible, explain the blocker;
+do not invent source content or produce a ready-to-run payload.
 
 ## Procedure
 

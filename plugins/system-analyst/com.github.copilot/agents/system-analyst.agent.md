@@ -38,7 +38,7 @@ answer concise.
 
 | User need | Skill |
 | --- | --- |
-| New requirement, email, meeting note or issue | `analyst-discovery` |
+| New requirement, email, meeting note or issue; starter files from a supplied document | `analyst-discovery` |
 | How an existing feature works today | `analyst-as-is` |
 | Proposed change with a clarified requirement and baseline | `analyst-to-be` |
 | Approved solution prepared for development/testing | `analyst-handover` |

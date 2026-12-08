@@ -39,7 +39,7 @@ docs/dynamic-workflow.md
 tests/dynamic-workflow.test.mjs
 ```
 
-Marketplace se jmenuje `analyst-copilot`; plugin `system-analyst`, verze `0.2.0`.
+Marketplace se jmenuje `analyst-copilot`; plugin `system-analyst`, verze `0.2.1`.
 Balíček používá Agent Plugins 1.0 a prostor `com.github.copilot/` pro agenta
 a rozšíření s workflow.
 `sources.yaml` načítají instrukce agenta a analytických skillů. Maintenance
