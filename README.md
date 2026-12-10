@@ -6,6 +6,10 @@ analytické skilly, čtyři skilly pro údržbu pracovního prostoru, šablonu
 společného katalogu zdrojů (`sources.yaml`) a volitelný Dynamic Workflow.
 Neobsahuje aplikační kód, checkouty, přihlášení ani výsledky konkrétních analýz.
 
+[Prezentace Analyst Copilot](https://michalmar.github.io/analyst-copilot-marketplace/)
+je publikovaná přes GitHub Pages ze souboru `docs/index.html` na větvi `main`.
+Prezentace zachycuje verzi pluginu 0.1.0; aktuální verzi uvádí tento README a manifesty.
+
 Tato veřejná šablona je zcela obecná bez zákaznických dat. Po naplnění interními
 zdroji konkrétního projektu ji hostuj v privátním repu s řízeným přístupem.
 
